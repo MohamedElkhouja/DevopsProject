@@ -7,7 +7,7 @@ Git → Build & Test Maven → Docker Build → Docker Push → Déploiement MyS
 
 ## Prérequis
 - Jenkins sous Linux avec accès à Docker
-- Outils Jenkins : `Maven3` et `JDK17`
+- Outils Jenkins : `M2_HOME` et `JAVA_HOME`
 - Registre Docker privé sur `localhost:5000`
 - Credentials Jenkins : `docker-registry-credentials` et `mysql-root-password`
 
