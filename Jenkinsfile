@@ -67,13 +67,7 @@ pipeline {
                             docker start mysql
                             docker network connect "$NETWORK" mysql 2>/dev/null || true
                         else
-                            docker run -d --name mysql \
-                                --network "$NETWORK" \
-                                --restart unless-stopped \
-                                -e MYSQL_ROOT_PASSWORD \
-                                -e MYSQL_DATABASE="$DB_NAME" \
-                                -v mysql-data:/var/lib/mysql \
-                                mysql:8.4
+                            docker run -d --name mysql --network "$NETWORK" --restart unless-stopped -e MYSQL_ROOT_PASSWORD -e MYSQL_DATABASE="$DB_NAME" -v mysql-data:/var/lib/mysql mysql:8.4
                         fi
                     '''
                 }
@@ -107,13 +101,7 @@ pipeline {
                         echo "$REG_PASS" | docker login "$REGISTRY" -u "$REG_USER" --password-stdin
                         docker pull "$REGISTRY_IMAGE"
 
-                        docker run -d --name backend-app \
-                            --network "$NETWORK" \
-                            -p "$APP_PORT":8080 \
-                            -e SPRING_DATASOURCE_URL="jdbc:mysql://mysql:3306/$DB_NAME?useSSL=false&allowPublicKeyRetrieval=true" \
-                            -e SPRING_DATASOURCE_USERNAME=root \
-                            -e SPRING_DATASOURCE_PASSWORD \
-                            "$REGISTRY_IMAGE"
+                        docker run -d --name backend-app --network "$NETWORK" -p "$APP_PORT":8080 -e SPRING_DATASOURCE_URL="jdbc:mysql://mysql:3306/$DB_NAME?useSSL=false&allowPublicKeyRetrieval=true" -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD "$REGISTRY_IMAGE"
                     '''
                 }
             }
@@ -150,19 +138,5 @@ pipeline {
         always {
             sh 'docker logout "$REGISTRY" || true'
         }
-    }
-}
-EO
-
-cat > src/main/java/com/example/backend/BackendApplication.java <<'EOF'
-package com.example.backend;
-
-import org.springframework.boot.SpringApplication;
-import org.springframework.boot.autoconfigure.SpringBootApplication;
-
-@SpringBootApplication
-public class BackendApplication {
-    public static void main(String[] args) {
-        SpringApplication.run(BackendApplication.class, args);
     }
 }
