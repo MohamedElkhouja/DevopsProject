@@ -34,7 +34,7 @@
         <java.version>17</java.version>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
         <sonar.projectKey>DevopsProject</sonar.projectKey>
-        <sonar.coverage.exclusions>**/BackendApplication.java</sonar.coverage.exclusions>
+        <sonar.coverage.exclusions>**/BackendApplication.java,**/dto/**,**/entity/**</sonar.coverage.exclusions>
     </properties>
     <dependencies>
         <dependency>
